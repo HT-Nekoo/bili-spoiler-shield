@@ -1,0 +1,158 @@
+/* ==========================================================================
+   B站防剧透盾 (Bili Spoiler Shield) - 视频卡片遮罩与隐藏样式
+   ========================================================================== */
+
+/* 隐藏模式：直接隐藏命中的视频卡片容器 */
+.bss-card-hidden {
+  display: none !important;
+}
+
+/* 模糊模式宿主定位兜底（仅当原本为 static 时由 JS 添加此类） */
+.bss-card-relative {
+  position: relative !important;
+}
+
+/* 模糊模式：防止毛玻璃边缘溢出圆角 */
+.bss-card-blurred {
+  overflow: hidden !important;
+  border-radius: 8px;
+}
+
+/* 对卡片原始内容施加高斯模糊并禁用穿透点击，保留遮罩本身清晰 */
+.bss-card-blurred > :not(.bss-card-overlay) {
+  filter: blur(12px) saturate(0.75) !important;
+  opacity: 0.48 !important;
+  pointer-events: none !important;
+  user-select: none !important;
+  transition: filter 0.2s ease, opacity 0.2s ease;
+}
+
+/* 毛玻璃遮罩层 */
+.bss-card-overlay {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 20 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  padding: 12px 14px !important;
+  box-sizing: border-box !important;
+  background: rgba(24, 26, 32, 0.62) !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+  border-radius: inherit !important;
+  color: #ffffff !important;
+  text-align: center !important;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+    "Microsoft YaHei", sans-serif !important;
+  line-height: 1.4 !important;
+  pointer-events: auto !important;
+  cursor: default !important;
+  overflow: hidden !important;
+}
+
+.bss-card-overlay-header {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  color: #ffffff !important;
+  letter-spacing: 0.2px !important;
+}
+
+.bss-card-overlay-icon {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 20px !important;
+  height: 20px !important;
+  border-radius: 50% !important;
+  background: rgba(251, 114, 153, 0.92) !important;
+  color: #ffffff !important;
+  font-size: 12px !important;
+  flex-shrink: 0 !important;
+}
+
+.bss-card-overlay-keywords {
+  max-width: 96% !important;
+  padding: 2px 8px !important;
+  border-radius: 999px !important;
+  background: rgba(255, 255, 255, 0.14) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  color: #ffd6e2 !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+.bss-card-reveal-btn {
+  appearance: none !important;
+  border: none !important;
+  outline: none !important;
+  padding: 5px 14px !important;
+  border-radius: 999px !important;
+  background: #fb7299 !important;
+  color: #ffffff !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  line-height: 1.3 !important;
+  cursor: pointer !important;
+  box-shadow: 0 2px 8px rgba(251, 114, 153, 0.35) !important;
+  transition: background-color 0.16s ease, transform 0.12s ease !important;
+  flex-shrink: 0 !important;
+}
+
+.bss-card-reveal-btn:hover {
+  background: #ff85a7 !important;
+  transform: translateY(-1px) !important;
+}
+
+.bss-card-reveal-btn:active {
+  transform: translateY(0) !important;
+}
+
+/* 紧凑型卡片适配（如视频播放页右侧小推荐卡片 .video-page-card-small） */
+.bss-card-overlay--compact {
+  flex-direction: row !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  gap: 8px !important;
+  padding: 6px 10px !important;
+  text-align: left !important;
+}
+
+.bss-card-overlay--compact .bss-card-overlay-meta {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 3px !important;
+  min-width: 0 !important;
+  flex: 1 1 auto !important;
+}
+
+.bss-card-overlay--compact .bss-card-overlay-header {
+  font-size: 12px !important;
+}
+
+.bss-card-overlay--compact .bss-card-overlay-icon {
+  width: 16px !important;
+  height: 16px !important;
+  font-size: 10px !important;
+}
+
+.bss-card-overlay--compact .bss-card-overlay-keywords {
+  max-width: 100% !important;
+  font-size: 11px !important;
+  padding: 1px 6px !important;
+}
+
+.bss-card-overlay--compact .bss-card-reveal-btn {
+  padding: 4px 10px !important;
+  font-size: 11px !important;
+}

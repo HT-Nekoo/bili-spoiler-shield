@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-corner="round">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>B站防剧透盾设置</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <!-- 液态玻璃底层环境光斑（纯视觉装饰，透出玻璃通透层次） -->
+  <div class="ambient-bg" aria-hidden="true">
+    <span class="ambient-orb ambient-orb--pink"></span>
+    <span class="ambient-orb ambient-orb--blue"></span>
+    <span class="ambient-orb ambient-orb--violet"></span>
+  </div>
+
+  <div class="app">
+    <!-- 顶部栏：品牌、语言切换与总开关 -->
+    <header class="header glass-surface">
+      <div class="brand">
+        <img class="brand-icon" src="icons/icon48.png" alt="Bili Spoiler Shield" />
+        <div class="brand-text">
+          <h1 class="brand-title" data-i18n="appTitle">B站防剧透盾</h1>
+          <p class="brand-subtitle" data-i18n="appSubtitle">IP 分组词库 · 智能防误伤</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div class="segmented segmented--lang" role="radiogroup" data-i18n-aria="langSwitchAria" aria-label="切换界面语言">
+          <label class="seg-item">
+            <input type="radio" name="ui-lang" value="zh-CN" id="lang-zh" />
+            <span class="seg-btn seg-btn--lang">中</span>
+          </label>
+          <label class="seg-item">
+            <input type="radio" name="ui-lang" value="en" id="lang-en" />
+            <span class="seg-btn seg-btn--lang">EN</span>
+          </label>
+        </div>
+
+        <label class="switch switch--master" data-i18n-title="masterToggleTitle" title="开启或暂停插件总开关">
+          <input type="checkbox" id="toggle-enabled" />
+          <span class="slider"></span>
+        </label>
+      </div>
+    </header>
+
+    <main id="settings-body" class="main">
+      <!-- 紧凑控制区：防护范围 + 处理模式 + 外观设置 -->
+      <section class="card glass-surface controls-card">
+        <div class="toggles-grid">
+          <label class="mini-toggle" data-i18n-title="toggleVideosTitle" title="过滤首页、搜索页、推荐流与动态页的视频卡片">
+            <span class="mini-toggle-text" data-i18n="toggleVideos">视频卡片</span>
+            <span class="switch switch--sm">
+              <input type="checkbox" id="toggle-videos" />
+              <span class="slider"></span>
+            </span>
+          </label>
+
+          <label class="mini-toggle" data-i18n-title="toggleTagsTitle" title="按 BV 号静默查询视频真实 Tag（内置缓存与节流）">
+            <span class="mini-toggle-text" data-i18n="toggleTags">真实 Tag</span>
+            <span class="switch switch--sm">
+              <input type="checkbox" id="toggle-tag-check" />
+              <span class="slider"></span>
+            </span>
+          </label>
+
+          <label class="mini-toggle" data-i18n-title="toggleCommentsTitle" title="穿透新版 Shadow DOM 过滤主评论与楼中楼">
+            <span class="mini-toggle-text" data-i18n="toggleComments">评论区</span>
+            <span class="switch switch--sm">
+              <input type="checkbox" id="toggle-comments" />
+              <span class="slider"></span>
+            </span>
+          </label>
+        </div>
+
+        <div class="control-split-row">
+          <div class="control-inline-group">
+            <span class="control-label" data-i18n="labelMode">模式</span>
+            <div class="segmented" role="radiogroup" aria-label="Mode">
+              <label class="seg-item">
+                <input type="radio" name="filter-mode" value="blur" id="mode-blur" />
+                <span class="seg-btn" data-i18n="modeBlur">模糊</span>
+              </label>
+              <label class="seg-item">
+                <input type="radio" name="filter-mode" value="hide" id="mode-hide" />
+                <span class="seg-btn" data-i18n="modeHide">隐藏</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="control-inline-group">
+            <span class="control-label" data-i18n="labelCorner">边角</span>
+            <div class="segmented" role="radiogroup" aria-label="Corner Style">
+              <label class="seg-item">
+                <input type="radio" name="ui-corner" value="round" id="corner-round" />
+                <span class="seg-btn" data-i18n="cornerRound">圆角</span>
+              </label>
+              <label class="seg-item">
+                <input type="radio" name="ui-corner" value="sharp" id="corner-sharp" />
+                <span class="seg-btn" data-i18n="cornerSharp">直角</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="appearance-row">
+          <span class="control-label" data-i18n="labelTheme">外观主题</span>
+          <div class="segmented segmented--3" role="radiogroup" aria-label="Theme">
+            <label class="seg-item">
+              <input type="radio" name="ui-theme" value="light" id="theme-light" />
+              <span class="seg-btn" data-i18n="themeLight">☀ 白天</span>
+            </label>
+            <label class="seg-item">
+              <input type="radio" name="ui-theme" value="dark" id="theme-dark" />
+              <span class="seg-btn" data-i18n="themeDark">☾ 黑夜</span>
+            </label>
+            <label class="seg-item">
+              <input type="radio" name="ui-theme" value="system" id="theme-system" />
+              <span class="seg-btn" data-i18n="themeSystem">◐ 系统</span>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- IP 分组词库管理区 -->
+      <section class="card glass-surface groups-section">
+        <div class="groups-toolbar">
+          <div class="groups-title-wrap">
+            <h2 class="section-title" data-i18n="groupsTitle">屏蔽词分组</h2>
+            <span id="active-count-badge" class="count-badge">0 词生效</span>
+          </div>
+          <div class="toolbar-actions">
+            <button
+              type="button"
+              id="btn-toggle-whitelist"
+              class="soft-glass-btn"
+              data-i18n-title="btnWhitelistTitle"
+              title="查看内置防误伤白名单并管理自定义白名单"
+            >
+              白名单
+            </button>
+            <button type="button" id="btn-new-group" class="add-group-btn" data-i18n="btnNewGroup">+ 新建分组</button>
+          </div>
+        </div>
+
+        <p id="groups-tip" class="groups-tip" data-i18n="groupsTip">点击分组头部快捷开关整组 · 拖拽 ⋮⋮ 可组内排序或跨组移动</p>
+
+        <!-- 新建分组内联表单 -->
+        <div id="new-group-form" class="new-group-form is-hidden">
+          <div class="new-group-row">
+            <input
+              type="text"
+              id="new-group-input"
+              class="text-input"
+              maxlength="40"
+              data-i18n-placeholder="newGroupPlaceholder"
+              placeholder="输入分组名，例如：某游戏 / 某番剧"
+            />
+            <button type="button" id="btn-confirm-new-group" class="primary-btn" data-i18n="btnCreate">创建</button>
+            <button type="button" id="btn-cancel-new-group" class="ghost-btn" data-i18n="btnCancel">取消</button>
+          </div>
+          <div id="new-group-error" class="inline-error is-hidden"></div>
+        </div>
+
+        <!-- 防误伤白名单查看与自定义管理视图 -->
+        <div id="whitelist-panel" class="whitelist-panel is-hidden" aria-label="Safe Allowlist">
+          <div class="whitelist-header">
+            <div class="whitelist-title-wrap">
+              <span class="whitelist-title" data-i18n="whitelistTitle">防误伤安全白名单</span>
+              <span id="whitelist-count-badge" class="count-badge">20 项</span>
+            </div>
+            <button type="button" id="btn-close-whitelist" class="ghost-mini-btn" data-i18n="btnBackGroups">返回分组</button>
+          </div>
+
+          <p class="whitelist-desc" data-i18n-html="whitelistDescHtml">
+            自定义白名单支持<strong>包含或紧邻豁免</strong>（例如填入「攻略」「音乐」，会自动放行「XX攻略」「XX音乐」，若后文夹带其他剧透词仍会拦截）；同时自动容错常见否定前缀。
+          </p>
+
+          <!-- 自定义白名单输入 -->
+          <div class="whitelist-subblock">
+            <div class="whitelist-subtitle" data-i18n="whitelistCustomTitle">自定义白名单（支持紧邻豁免）</div>
+            <div class="add-item-row">
+              <input
+                type="text"
+                id="whitelist-input"
+                class="text-input add-item-input"
+                maxlength="50"
+                data-i18n-placeholder="whitelistInputPlaceholder"
+                placeholder="输入豁免词，如：攻略、音乐、OST（回车添加）"
+              />
+              <button type="button" id="btn-add-whitelist" class="add-item-btn" data-i18n="btnAdd">添加</button>
+            </div>
+            <div id="whitelist-error" class="inline-error is-hidden"></div>
+            <div id="custom-whitelist-chips" class="whitelist-chips"></div>
+          </div>
+
+          <!-- 内置白名单只读展示 -->
+          <div class="whitelist-subblock">
+            <div class="whitelist-subtitle" data-i18n="whitelistBuiltinTitle">内置安全白名单（自动生效）</div>
+            <div id="builtin-whitelist-chips" class="whitelist-chips"></div>
+          </div>
+        </div>
+
+        <!-- 分组卡片滚动容器 -->
+        <div id="groups-list" class="groups-list" aria-label="Keyword Groups"></div>
+      </section>
+    </main>
+
+    <!-- 底部同步状态栏与恢复默认 -->
+    <footer class="footer glass-footer">
+      <div class="status-wrap">
+        <span id="status-dot" class="status-dot"></span>
+        <span id="status-text" class="status-text" data-i18n="statusLoading">正在加载配置...</span>
+      </div>
+
+      <div class="footer-actions">
+        <button type="button" id="btn-reset-default" class="link-btn" data-i18n="btnResetDefault">恢复默认</button>
+        <div id="reset-confirm-box" class="inline-confirm is-hidden">
+          <span class="confirm-text" data-i18n="resetConfirmText">覆盖现有分组？</span>
+          <button type="button" id="btn-confirm-reset" class="danger-mini-btn" data-i18n="btnConfirm">确认</button>
+          <button type="button" id="btn-cancel-reset" class="ghost-mini-btn" data-i18n="btnCancel">取消</button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="i18n.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

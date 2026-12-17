@@ -1,0 +1,46 @@
+{
+  "manifest_version": 3,
+  "name": "B站防剧透盾 (Bili Spoiler Shield)",
+  "version": "1.2.0",
+  "description": "过滤 Bilibili 网页端的剧透视频卡片与新版 Shadow DOM 评论区剧透内容，支持否定词防误伤、IP 分组拖拽词库、液态玻璃主题与真实 Tag 校验。",
+  "homepage_url": "https://github.com/HT-Nekoo/bili-spoiler-shield",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "*://*.bilibili.com/*"
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "B站防剧透盾设置",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.bilibili.com/*"
+      ],
+      "js": [
+        "i18n.js",
+        "content.js",
+        "comments.js"
+      ],
+      "css": [
+        "styles.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
