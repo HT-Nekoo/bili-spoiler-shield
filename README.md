@@ -106,15 +106,6 @@ bili-spoiler-shield/
 
 ---
 
-## 🗺️ 后续计划 (Roadmap)
-
-- [ ] 词库分组 JSON 一键导出 / 导入（便于玩家与社区分享单作品防剧透词库）
-- [ ] 工具栏图标显示当前页面已拦截条数角标
-- [ ] 支持单条词条开启正则表达式 / 严格匹配模式
-- [ ] 上架 Microsoft Edge 加载项商店
-
----
-
 ## 📄 开源协议
 
 本项目基于 [MIT License](./LICENSE) 开源，欢迎提 Issue 反馈 B 站页面适配问题或提交 Pull Request！

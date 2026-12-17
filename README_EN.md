@@ -59,15 +59,6 @@ Video Card Filtering · Shadow DOM Comment Shielding · Drag-and-Drop IP Groups 
 
 ---
 
-## 🗺️ Roadmap
-
-- [ ] JSON Import / Export for easy community keyword pack sharing
-- [ ] Toolbar badge showing blocked count on the active tab
-- [ ] Optional Regex / exact match toggle per keyword
-- [ ] Microsoft Edge Add-ons Store listing
-
----
-
 ## 📄 License
 
 Released under the [MIT License](./LICENSE). Issues and Pull Requests are welcome!
